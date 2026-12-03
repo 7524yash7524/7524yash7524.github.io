@@ -113,7 +113,7 @@
     <article class="card">
       <h3>Coverage-Aware Guardrails</h3>
       <p>An AI response checker usually blocks or allows using one global threshold. I calibrate a threshold per use case with conformal risk control, each with its own target miss rate, plus a “review” band in between.</p>
-      <dl class="kv"><dt>Result</dt><dd>Over 60 repeated runs the average miss rate tracked its target: 5.05% vs 5%, and 16.05% vs 15%.</dd><dt>Limit</dt><dd>Simulated data; a single run can be far off, and it did not clearly beat a simpler per-bucket baseline.</dd></dl>
+      <dl class="kv"><dt>Result</dt><dd>Over 60 repeated runs the average miss rate stayed at or near its target: 4.06% vs 5%, and 15.61% vs 15%.</dd><dt>Limit</dt><dd>Simulated data; each test bucket has few risky cases, so a single run can be far off.</dd></dl>
       <div class="links-row"><a href="https://github.com/7524yash7524/coverage-aware-guardrails">Code</a><a href="https://coverage-aware-guardrails-dwuy4twdkxehhtjrvbkvgx.streamlit.app/">Live demo</a></div>
     </article>
     <article class="card">
