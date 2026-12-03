@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab · Yash Chitransh</title>
+<meta name="description" content="Interactive demos on synthetic data: forecasting bands, calibration across volatility regimes, split conformal prediction, and VaR / Expected Shortfall with stress tests.">
+<meta property="og:title" content="Lab · Yash Chitransh">
+<meta property="og:description" content="Interactive demos on synthetic data: forecasting bands, calibration across volatility regimes, split conformal prediction, and VaR / Expected Shortfall with stress tests.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://7524yash7524.github.io/lab/">
+<link rel="canonical" href="https://7524yash7524.github.io/lab/">
+<meta name="theme-color" content="#101820">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101820'/%3E%3Cpath d='M8 44 L20 36 L30 40 L40 26' stroke='%232DD4BF' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M40 26 L58 12 L58 40 Z' fill='%232DD4BF' opacity='.3'/%3E%3Cline x1='8' y1='20' x2='58' y2='20' stroke='%23D6C7A1' stroke-width='2' stroke-dasharray='4 3'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('yc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../">Yash Chitransh<i>.</i></a>
+  <nav class="links" aria-label="Main"><a href="../research/">Research</a><a href="../projects/">Projects</a><a href="../lab/" aria-current="page">Lab</a><a href="../open-source/">Open source</a><a href="../writing/">Writing</a><a href="../about/">About</a></nav>
+  <button class="theme" type="button" aria-label="Switch theme">&#9790;</button>
+</div></header>
+<main id="main">
+
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">The Lab</p>
+  <h1>Uncertainty you can <em>play with</em></h1>
+  <p class="lede">Four small experiments behind my work. Everything runs in your browser on <b>synthetic data</b>, so the numbers here are simulations, not market results.</p>
+  <nav class="tabs" aria-label="Lab sections"><a href="#forecast">Forecast Lab</a><a href="#calibration">Calibration Lab</a><a href="#conformal">Conformal Lab</a><a href="#risk">Risk Simulator</a></nav>
+</div></section>
+
+<section class="block" id="forecast"><div class="wrap">
+  <div class="lab" id="forecast-lab">
+    <h2>Forecast Lab <span class="synthetic">synthetic data</span></h2>
+    <p class="mute prose">Pick a series and a model. The model sees 120 points and forecasts the rest. The last stretch is hidden from it, so you can check how often the truth lands inside its 80% band.</p>
+    <div class="lab-grid">
+      <div class="controls">
+        <div class="ctl"><label for="fl-series">Series</label><select id="fl-series" name="series">
+          <option value="rw">Random walk with drift</option><option value="trend">Trend + noise</option><option value="seasonal">Seasonal (period 12)</option><option value="ar1" selected>Mean-reverting, AR(1)</option></select></div>
+        <div class="ctl"><label for="fl-model">Model</label><select id="fl-model" name="model">
+          <option value="naive">Naive</option><option value="drift">Drift</option><option value="mean">Mean</option><option value="ses">Exponential smoothing</option><option value="ar1" selected>AR(1)</option></select></div>
+        <div class="ctl alpha-ctl" hidden><label for="fl-alpha">Smoothing weight α <output for="alpha"></output></label><input id="fl-alpha" type="range" name="alpha" min="0.05" max="0.95" step="0.05" value="0.4"></div>
+        <div class="ctl"><label for="fl-h">Forecast horizon <output for="h" ></output></label><input id="fl-h" type="range" name="h" min="5" max="40" value="24" data-fmt="{} steps"></div>
+        <div class="ctl"><label for="fl-noise">Noise <output for="noise"></output></label><input id="fl-noise" type="range" name="noise" min="0.5" max="4" step="0.5" value="1.5"></div>
+        <button class="btn" type="button" data-act="new">New random data</button>
+      </div>
+      <div>
+        <div class="chart"></div>
+        <div class="legend"><span><i style="background:var(--text)"></i>history and hidden truth (dashed)</span><span><i style="background:var(--accent)"></i>forecast with 50% and 80% bands</span><span><i style="background:var(--miss)"></i>outside the 80% band</span></div>
+        <div class="readouts">
+          <div class="readout"><b data-out="cov">—</b><span>hidden points inside the 80% band</span></div>
+          <div class="readout"><b data-out="covp">—</b><span>empirical coverage</span></div>
+          <div class="readout"><b data-out="mae">—</b><span>mean absolute error</span></div>
+          <div class="readout"><b data-out="width">—</b><span>average 80% band width</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="explain"><p data-out="assume"></p>
+      <p><b>Read it like this:</b> with only one series, coverage jumps around. A good model lands near 80% on average across many draws, so press “New random data” a few times. Bands here ignore the uncertainty in the fitted parameters, so they tend to run slightly narrow. A mismatched model, such as Mean on a trend, misses badly.</p></div>
+  </div>
+</div></section>
+
+<section class="block" id="calibration"><div class="wrap">
+  <div class="lab" id="calibration-lab">
+    <h2>Calibration Lab <span class="synthetic">synthetic data</span></h2>
+    <p class="mute prose">Returns switch between a calm and a volatile regime. A model forecasts with a band that promises 80% coverage, scaled by √h, using a mix of recent volatility (last 20 days) and long-run volatility. How often is the promise kept?</p>
+    <div class="lab-grid">
+      <div class="controls">
+        <div class="ctl"><label for="cl-ratio">Volatile vs calm volatility <output for="ratio"></output></label><input id="cl-ratio" type="range" name="ratio" min="1.5" max="5" step="0.5" value="3" data-fmt="{}×"></div>
+        <div class="ctl"><label for="cl-stay">Average regime length <output for="stay"></output></label><input id="cl-stay" type="range" name="stay" min="5" max="120" step="5" value="40" data-fmt="{} days"></div>
+        <div class="ctl"><label for="cl-w">Weight on recent volatility <output for="w"></output></label><input id="cl-w" type="range" name="w" min="0" max="100" step="10" value="100" data-fmt="{}%"></div>
+        <p class="note">Each setting runs about 12,000 forecasts on 60,000 simulated days.</p>
+      </div>
+      <div>
+        <div class="chart"></div>
+        <div class="legend"><span><i style="background:var(--accent)"></i>forecast made in a calm regime</span><span><i style="background:var(--miss)"></i>made in a volatile regime</span><span><i style="background:var(--text)"></i>all forecasts (dashed)</span><span><i style="background:var(--gold)"></i>promised 80%</span></div>
+        <div class="readouts">
+          <div class="readout"><b data-out="l1">—</b><span>calm start, day 1</span></div>
+          <div class="readout"><b data-out="h1">—</b><span>volatile start, day 1</span></div>
+          <div class="readout"><b data-out="l30">—</b><span>calm start, day 30</span></div>
+          <div class="readout"><b data-out="h30">—</b><span>volatile start, day 30</span></div>
+          <div class="readout"><b data-out="err">—</b><span>average calibration error</span></div>
+          <div class="readout"><b data-out="n">—</b><span>forecasts evaluated</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="explain">
+      <p><b>Why “80%” is not 80%.</b> A band only covers 80% if the model’s idea of volatility matches the future. In a calm spell, a model that trusts recent volatility draws narrow bands. That works for tomorrow, but over 30 days the market is likely to turn volatile, so the narrow band misses. From a volatile spell it is the opposite: wide bands at the start, and calm days later.</p>
+      <p><b>Compare with the paper.</b> At the default settings this simple simulation gives about 84% vs 74% at day 1 and 71% vs 79% at day 30 for calm vs volatile starts. Chronos-2 on Sensex showed 83.8% vs 76.8% and 70.1% vs 80.0%. The simulation does not prove that is why Chronos-2 behaves this way; it shows that this mechanism is enough to produce the same pattern. Set the weight to 0% and the reversal disappears.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="conformal"><div class="wrap">
+  <div class="lab" id="conformal-lab">
+    <h2>Conformal Lab <span class="synthetic">synthetic data</span></h2>
+    <p class="mute prose">A model gives every point the band ±1.28·σ̂, which should cover 80%. If σ̂ is wrong, it doesn’t. Split conformal prediction fixes the width using a calibration set of past errors.</p>
+    <div class="lab-grid">
+      <div class="controls">
+        <div class="ctl"><label for="cf-n">Calibration points n <output for="n"></output></label><input id="cf-n" type="range" name="n" min="20" max="1000" step="10" value="200"></div>
+        <div class="ctl"><label for="cf-conf">Model’s σ̂ vs true σ <output for="conf"></output></label><input id="cf-conf" type="range" name="conf" min="50" max="150" step="5" value="70" data-fmt="{}%"></div>
+        <div class="ctl"><label for="cf-shift">Test volatility vs calibration <output for="shift"></output></label><input id="cf-shift" type="range" name="shift" min="100" max="200" step="10" value="100" data-fmt="{}%"></div>
+        <button class="btn" type="button" data-act="new">New calibration sample</button>
+        <button class="btn" type="button" data-act="repeat">Repeat 300 times</button>
+      </div>
+      <div>
+        <div class="chart"></div>
+        <div class="legend"><span><i style="background:var(--accent)"></i>scores inside the band (s ≤ 0)</span><span><i style="background:var(--miss)"></i>outside (s &gt; 0)</span><span><i style="background:var(--gold)"></i>conformal quantile q̂</span></div>
+        <div class="readouts">
+          <div class="readout"><b data-out="raw">—</b><span>raw coverage on 5,000 test points</span></div>
+          <div class="readout"><b data-out="cp">—</b><span>conformal coverage</span></div>
+          <div class="readout"><b data-out="w">—</b><span>band width, raw → conformal (in σ)</span></div>
+          <div class="readout"><b data-out="k">—</b><span>rank k used for q̂</span></div>
+        </div>
+        <p class="note" data-out="rep" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="explain">
+      <p><b>The recipe.</b> For each calibration point, score how far it fell outside the band: s = max(lo − y, y − hi). Negative means inside. Sort the n scores and take the k-th smallest, with k = ⌈(n + 1)(1 − α)⌉ and α = 0.2. Widen every future band by that amount q̂.</p>
+      <p><b>The guarantee, and its condition.</b> If calibration and test points are exchangeable (drawn the same way, order doesn’t matter), coverage is at least 80% on average, and at most 80% + 1/(n + 1). Press “Repeat 300 times” to see the average sit there. Now raise the test volatility: the points are no longer exchangeable and coverage falls well short. That is what happens with market data, and why the Chronos-2 correction stopped at 78.7%.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="risk"><div class="wrap">
+  <div class="lab" id="risk-lab">
+    <h2>Risk Simulator <span class="synthetic">synthetic data</span></h2>
+    <p class="mute prose">A made-up portfolio of equity, bonds and gold with fat-tailed daily returns. Value at Risk (VaR) is the loss you exceed only on the worst days; Expected Shortfall (ES) is the average loss on those days.</p>
+    <div class="lab-grid">
+      <div class="controls">
+        <div class="ctl"><label for="rk-eq">Equity weight <output for="eq"></output></label><input id="rk-eq" type="range" name="eq" min="0" max="100" step="5" value="60"></div>
+        <div class="ctl"><label for="rk-bd">Bonds weight <output for="bd"></output></label><input id="rk-bd" type="range" name="bd" min="0" max="100" step="5" value="30"></div>
+        <div class="ctl"><label for="rk-gd">Gold weight <output for="gd"></output></label><input id="rk-gd" type="range" name="gd" min="0" max="100" step="5" value="10"></div>
+        <p class="note" data-out="wts"></p>
+        <div class="ctl"><label>Confidence level</label><div class="seg" data-seg="conf"><button type="button" aria-pressed="false" data-v="0.95">95%</button><button type="button" aria-pressed="true" data-v="0.99">99%</button></div></div>
+        <div class="ctl"><label for="rk-sc">Stress scenario</label><select id="rk-sc" name="scenario">
+          <option value="none">No stress</option><option value="crash">Equity sell-off</option><option value="rates">Rate shock</option><option value="crisis" selected>Recession</option></select></div>
+      </div>
+      <div>
+        <div class="chart"></div>
+        <div class="legend"><span><i style="background:var(--accent)"></i>simulated stressed returns</span><span><i style="background:var(--gold)"></i>VaR</span><span><i style="background:var(--miss)"></i>ES and the tail beyond VaR</span></div>
+        <div class="table-wrap" style="margin-top:12px"><table>
+          <thead><tr><th>One-day loss, % of portfolio</th><th class="num">VaR</th><th class="num">ES</th><th class="num">VaR stressed</th><th class="num">ES stressed</th></tr></thead>
+          <tbody data-out="tbl"></tbody>
+        </table></div>
+        <p class="note" style="margin-top:8px">Portfolio daily volatility, baseline → stressed: <span class="mono" data-out="vol"></span></p>
+      </div>
+    </div>
+    <h3 style="margin-top:28px">Credit side: expected loss = PD × LGD × EAD</h3>
+    <p class="mute prose">A small loan book of 100 units. The scenario’s rise in unemployment (<span data-out="du"></span>) lifts each segment’s probability of default through logit(PD) + 0.3 per point.</p>
+    <div class="table-wrap" style="margin-top:12px"><table>
+      <thead><tr><th>Segment</th><th class="num">EAD</th><th class="num">LGD</th><th class="num">PD, base → stressed</th><th class="num">Expected loss</th></tr></thead>
+      <tbody data-out="credit"></tbody>
+    </table></div>
+    <div class="explain">
+      <p><b>Three ways to the same number.</b> Historical VaR reads the loss off 750 simulated past days. Parametric VaR assumes a normal distribution: VaR = −μ + z·σ, ES = −μ + σ·φ(z)/(1 − c). Monte Carlo draws 20,000 days from the fat-tailed model itself. At 99% the normal formula understates the tail; at 95% it can even overstate it, because fat-tailed returns have more small moves too.</p>
+      <p><b>What stress does.</b> Scenarios raise volatilities, push correlations up (diversification fades when you need it most) and shift average returns down. ES reacts more than VaR because it looks inside the tail. All parameters are illustrative, not estimates of any real market. A fuller version is planned as a separate project.</p>
+    </div>
+  </div>
+</div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div>
+    <p class="quote">“The true logic for this world is the calculus of probabilities.”</p>
+    <p class="note">James Clerk Maxwell, letter to Lewis Campbell, 1850</p>
+  </div>
+  <nav aria-label="Elsewhere">
+    <a href="https://github.com/7524yash7524">GitHub</a><a href="https://www.linkedin.com/in/yash-chitransh-4b108b2aa">LinkedIn</a><a href="https://medium.com/@ysrivastava470">Medium</a><a href="https://doi.org/10.2139/ssrn.7300198">SSRN</a><a href="https://www.chess.com/member/888yashu888">Chess.com</a>
+  </nav>
+  <p class="meta">© <span id="yr">2026</span> Yash Chitransh · hand-written HTML, no frameworks · <span id="clock"></span> IST in Warangal</p>
+</div></footer>
+<script src="../assets/site.js" defer></script><script src="../assets/lab.js" defer></script>
+</body>
+</html>

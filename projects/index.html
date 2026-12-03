@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projects · Yash Chitransh</title>
+<meta name="description" content="Research, finance, data engineering and applied ML projects by Yash Chitransh, each with its result and limitation.">
+<meta property="og:title" content="Projects · Yash Chitransh">
+<meta property="og:description" content="Research, finance, data engineering and applied ML projects by Yash Chitransh, each with its result and limitation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://7524yash7524.github.io/projects/">
+<link rel="canonical" href="https://7524yash7524.github.io/projects/">
+<meta name="theme-color" content="#101820">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101820'/%3E%3Cpath d='M8 44 L20 36 L30 40 L40 26' stroke='%232DD4BF' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M40 26 L58 12 L58 40 Z' fill='%232DD4BF' opacity='.3'/%3E%3Cline x1='8' y1='20' x2='58' y2='20' stroke='%23D6C7A1' stroke-width='2' stroke-dasharray='4 3'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('yc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../">Yash Chitransh<i>.</i></a>
+  <nav class="links" aria-label="Main"><a href="../research/">Research</a><a href="../projects/" aria-current="page">Projects</a><a href="../lab/">Lab</a><a href="../open-source/">Open source</a><a href="../writing/">Writing</a><a href="../about/">About</a></nav>
+  <button class="theme" type="button" aria-label="Switch theme">&#9790;</button>
+</div></header>
+<main id="main">
+
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">Projects</p>
+  <h1>Things I’ve <em>built</em></h1>
+  <p class="lede">Each card says the problem, what I did, the result with its sample size, and one honest limitation.</p>
+</div></section>
+<section class="block"><div class="wrap">
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button aria-pressed="true" data-f="all">All</button>
+    <button aria-pressed="false" data-f="research">Research</button>
+    <button aria-pressed="false" data-f="finance">Finance &amp; risk</button>
+    <button aria-pressed="false" data-f="data">Data engineering</button>
+    <button aria-pressed="false" data-f="ml">Applied ML</button>
+    <button aria-pressed="false" data-f="learning">Learning</button>
+  </div>
+  <div class="grid g3" id="proj"><article class="card" data-cat="research finance"><img class="shot" src="../assets/img/calibration.svg" alt="Calibration chart" loading="lazy"><h3>Chronos-2 Calibration Audit</h3><dl class="kv"><dt>Problem</dt><dd>Do a foundation model’s 80% intervals cover 80% of outcomes?</dd><dt>Approach</dt><dd>Rolling zero-shot forecasts on Sensex and Nifty 50; coverage by horizon and regime; split and adaptive conformal.</dd><dt>Result</dt><dd>75.2% raw → 78.7% after ACI at day 16 (Sensex, 141 test windows).</dd><dt>Limit</dt><dd>Market data is not exchangeable, so the 80% guarantee does not fully hold.</dd></dl><div class="tags"><span>Python</span><span>Chronos-2</span><span>conformal</span></div><div class="links-row"><a href="https://github.com/7524yash7524/conformal-prediction_project">Code</a><a href="https://doi.org/10.2139/ssrn.7300198">Paper</a><a href="../research/">Write-up</a></div></article><article class="card" data-cat="research ml"><img class="shot" src="../assets/img/guardrails.jpg" alt="Guardrails dashboard" loading="lazy"><h3>Coverage-Aware Guardrails</h3><dl class="kv"><dt>Problem</dt><dd>One global threshold over-flags some uses and misses risk in others.</dd><dt>Approach</dt><dd>Conformal risk control calibrated per use case, with a review band.</dd><dt>Result</dt><dd>Average miss rate 5.05% vs 5% target over 60 runs. Accenture Innovation Challenge 2026, Round 2.</dd><dt>Limit</dt><dd>Simulated data; did not clearly beat a per-bucket baseline.</dd></dl><div class="tags"><span>NumPy</span><span>pandas</span><span>Streamlit</span></div><div class="links-row"><a href="https://github.com/7524yash7524/coverage-aware-guardrails">Code</a><a href="https://coverage-aware-guardrails-dwuy4twdkxehhtjrvbkvgx.streamlit.app/">Live demo</a></div></article><article class="card" data-cat="ml finance"><img class="shot" src="../assets/img/churn.jpg" alt="Churn dashboard" loading="lazy"><h3>Customer Retention Risk & Targeting</h3><dl class="kv"><dt>Problem</dt><dd>Who is worth a retention offer, not just who will leave?</dd><dt>Approach</dt><dd>Gradient boosting with isotonic calibration, then ranking by expected return on a $50 offer.</dd><dt>Result</dt><dd>ROC-AUC 0.845 on 1,409 held-out customers; $122,995 expected net gain vs $27,164 for a “50%+ risk” rule.</dd><dt>Limit</dt><dd>Dollar figures are model expectations under illustrative assumptions.</dd></dl><div class="tags"><span>scikit-learn</span><span>calibration</span><span>Streamlit</span></div><div class="links-row"><a href="https://github.com/7524yash7524/customer-churn-risk-analytics">Code</a><a href="https://customer-churn-risk-analytics-bogmrxieudfevykczcxoht.streamlit.app/">Live demo</a></div></article><article class="card" data-cat="data finance"><div class="ledger shot" aria-label="Double-entry rule: every transfer posts one debit and one credit, and a trigger checks that debits equal credits"><pre>transfer   account A ──▶ account B
+ledger     1 debit (A) + 1 credit (B)
+trigger    Σ debits = Σ credits  ✔
+locks      A and B, in a fixed order
+audit      insert · update · delete</pre></div><h3>BankCore: Banking Database</h3><dl class="kv"><dt>Problem</dt><dd>A bank database must never create or lose money, even with two transfers at once.</dd><dt>Approach</dt><dd>T-SQL schema, transfer procedure with fixed-order row locks, a trigger that rejects unbalanced postings, audit triggers.</dd><dt>Result</dt><dd>100,000+ synthetic transactions, integrity tests, analytics with CTEs and window functions.</dd><dt>Limit</dt><dd>Synthetic data; a learning project, not production banking software.</dd></dl><div class="tags"><span>T-SQL</span><span>SQL Server</span></div><div class="links-row"><a href="https://github.com/7524yash7524/BankCore-SQLServer">Code</a></div></article><article class="card" data-cat="data finance"><img class="shot" src="../assets/img/brent.png" alt="Brent oil forecast chart" loading="lazy"><h3>Energy Market Pulse</h3><dl class="kv"><dt>Problem</dt><dd>Can a simple model forecast Brent oil better than “next month = this month”, and can its ranges be trusted?</dd><dt>Approach</dt><dd>Public price and power-mix data from Python into SQLite, SQL analysis, ARIMA chosen by AIC, backtest against naive.</dd><dt>Result</dt><dd>1-month MAPE 6.33% vs 6.65% naive; the “80%” range covered 91.7% of outcomes, so it was too cautious.</dd><dt>Limit</dt><dd>Small backtest (36 months); Power BI dashboard guide included, dashboard not yet built.</dd></dl><div class="tags"><span>Python</span><span>SQLite</span><span>statsmodels</span></div><div class="links-row"><a href="https://github.com/7524yash7524/energy-market-pulse">Code</a></div></article><article class="card" data-cat="research finance"><img class="shot" src="../assets/img/sensex.jpg" alt="Ticker Forecast Lab app" loading="lazy"><h3>Sensex Model Comparison</h3><dl class="kv"><dt>Problem</dt><dd>Which classical model forecasts BSE Sensex best, and does the rupee help?</dd><dt>Approach</dt><dd>Nine models from baselines to SARIMAX, compared on one test period with rolling refits.</dd><dt>Result</dt><dd>SARIMAX with USD/INR: 1.75% MAPE (20-day refit), vs 1.77% for ARIMA.</dd><dt>Limit</dt><dd>The gain from USD/INR is small; volatility clustering is left unmodelled.</dd></dl><div class="tags"><span>statsmodels</span><span>Streamlit</span></div><div class="links-row"><a href="https://github.com/7524yash7524/Comparative-Evaluation-of-Classical-Statistical-Time-Series-Models-for-Equity-Index-Forecasting">Code</a><a href="https://equity-index-forecasting.streamlit.app/">Live demo</a></div></article><article class="card" data-cat="ml"><img class="shot" src="https://github.com/user-attachments/assets/80bdb898-876e-48f6-b8c2-07980dc0b972" alt="Chess dashboard" loading="lazy"><h3>Chess Dashboard + ML</h3><dl class="kv"><dt>Problem</dt><dd>What decides my wins, and where is my rating heading?</dd><dt>Approach</dt><dd>Leakage-safe win-probability model; ARIMA rating forecast with conformal intervals and walk-forward validation.</dd><dt>Result</dt><dd>ROC-AUC 0.838 on 3,797 of my own Chess.com games.</dd><dt>Limit</dt><dd>One player’s data.</dd></dl><div class="tags"><span>scikit-learn</span><span>statsmodels</span><span>Streamlit</span></div><div class="links-row"><a href="https://github.com/7524yash7524/chess-dashboard-improved">Code</a><a href="https://chess-dashboard-improved-kxcyh9pakbckwjs9u7bpfm.streamlit.app/">Live demo</a></div></article><article class="card" data-cat="ml"><h3>Resume–JD Matcher</h3><dl class="kv"><dt>Problem</dt><dd>How well does a resume fit a job description, and what is missing?</dd><dt>Approach</dt><dd>Sentence-embedding match per JD line plus a hand-made skill list; optional LLM feedback.</dd><dt>Result</dt><dd>Overall fit score, missing skills and weakest JD lines; 14 tests running in CI.</dd><dt>Limit</dt><dd>Scores are relative, not a hiring prediction.</dd></dl><div class="tags"><span>sentence-transformers</span><span>pytest</span><span>Streamlit</span></div><div class="links-row"><a href="https://github.com/7524yash7524/resume-jd-matcher">Code</a><a href="https://resume-jd-matcher-elcdj8mtm7vyvqf5y3rxx5.streamlit.app/">Live demo</a></div></article><article class="card" data-cat="research learning"><h3>Antidiabetic Drug Forecasting</h3><dl class="kv"><dt>Problem</dt><dd>Forecast monthly antidiabetic prescriptions in Australia (1991–2008).</dd><dt>Approach</dt><dd>SARIMA with seasonal differencing, compared with a seasonal naive baseline.</dd><dt>Result</dt><dd>7.90% MAPE vs 12.69% for seasonal naive.</dd><dt>Limit</dt><dd>Single series, single split.</dd></dl><div class="tags"><span>statsmodels</span></div><div class="links-row"><a href="https://github.com/7524yash7524/antidiabetic-drug-forecasting-australia">Code</a></div></article><article class="card" data-cat="learning"><h3>India Census Map</h3><dl class="kv"><dt>Problem</dt><dd>Explore India Census 2011 data by district.</dd><dt>Approach</dt><dd>Interactive Streamlit and Plotly map.</dd><dt>Result</dt><dd>District-level map with filters.</dd><dt>Limit</dt><dd>A small learning project.</dd></dl><div class="tags"><span>Plotly</span><span>Streamlit</span></div><div class="links-row"><a href="https://github.com/7524yash7524/database-mini-project-on-India-Census">Code</a><a href="https://k6zpk7ttllgaojegkzq4xz.streamlit.app/">Live demo</a></div></article><article class="card" data-cat="learning"><h3>WQU Applied Data Science Lab</h3><dl class="kv"><dt>Problem</dt><dd>Mexico real estate prices: what really drives them?</dd><dt>Approach</dt><dd>EDA, correlation and variance decomposition.</dd><dt>Result</dt><dd>Found a Simpson’s paradox in the data, written up on Medium.</dd><dt>Limit</dt><dd>Coursework project.</dd></dl><div class="tags"><span>pandas</span><span>EDA</span></div><div class="links-row"><a href="https://github.com/7524yash7524/WQU-Applied-Data-Science-Lab">Code</a></div></article><article class="card" data-cat="learning"><h3>Time-series notebooks</h3><dl class="kv"><dt>Problem</dt><dd>Learn ACF, PACF and random walks properly.</dd><dt>Approach</dt><dd>14 study notebooks on stock and index data.</dd><dt>Result</dt><dd>The groundwork for everything above.</dd><dt>Limit</dt><dd>Study notes.</dd></dl><div class="tags"><span>Jupyter</span></div><div class="links-row"><a href="https://github.com/7524yash7524/Time-Series-with-python">Code</a></div></article></div>
+  <p class="note">Live demos run on free Streamlit hosting and sleep when unused. If you see a wake-up screen, click it and give it about 30 seconds.</p>
+</div></section>
+<script>
+(()=>{const bs=[...document.querySelectorAll('.filters button')],cs=[...document.querySelectorAll('#proj > article')];
+bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;cs.forEach(c=>c.hidden=!(f==='all'||c.dataset.cat.split(' ').includes(f)));}));})();
+</script>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div>
+    <p class="quote">“The true logic for this world is the calculus of probabilities.”</p>
+    <p class="note">James Clerk Maxwell, letter to Lewis Campbell, 1850</p>
+  </div>
+  <nav aria-label="Elsewhere">
+    <a href="https://github.com/7524yash7524">GitHub</a><a href="https://www.linkedin.com/in/yash-chitransh-4b108b2aa">LinkedIn</a><a href="https://medium.com/@ysrivastava470">Medium</a><a href="https://doi.org/10.2139/ssrn.7300198">SSRN</a><a href="https://www.chess.com/member/888yashu888">Chess.com</a>
+  </nav>
+  <p class="meta">© <span id="yr">2026</span> Yash Chitransh · hand-written HTML, no frameworks · <span id="clock"></span> IST in Warangal</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

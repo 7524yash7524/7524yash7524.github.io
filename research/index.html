@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research · Yash Chitransh</title>
+<meta name="description" content="Calibration audit of Amazon Chronos-2 on Sensex and Nifty 50 with conformal correction, and its applications.">
+<meta property="og:title" content="Research · Yash Chitransh">
+<meta property="og:description" content="Calibration audit of Amazon Chronos-2 on Sensex and Nifty 50 with conformal correction, and its applications.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://7524yash7524.github.io/research/">
+<link rel="canonical" href="https://7524yash7524.github.io/research/">
+<meta name="theme-color" content="#101820">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101820'/%3E%3Cpath d='M8 44 L20 36 L30 40 L40 26' stroke='%232DD4BF' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M40 26 L58 12 L58 40 Z' fill='%232DD4BF' opacity='.3'/%3E%3Cline x1='8' y1='20' x2='58' y2='20' stroke='%23D6C7A1' stroke-width='2' stroke-dasharray='4 3'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('yc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../">Yash Chitransh<i>.</i></a>
+  <nav class="links" aria-label="Main"><a href="../research/" aria-current="page">Research</a><a href="../projects/">Projects</a><a href="../lab/">Lab</a><a href="../open-source/">Open source</a><a href="../writing/">Writing</a><a href="../about/">About</a></nav>
+  <button class="theme" type="button" aria-label="Switch theme">&#9790;</button>
+</div></header>
+<main id="main">
+
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">Research</p>
+  <h1>Do forecast intervals <em>keep their promise?</em></h1>
+  <p class="lede">One line of work, three pieces: an audit of a foundation model’s uncertainty, a correction that works in practice, and the same idea applied to AI guardrails and to my own chess rating.</p>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="flow reveal" aria-label="How the projects connect">
+    <div class="flow-box"><span class="mono">1 · audit</span><b>Chronos-2 calibration</b><span>Measure how often “80%” bands really cover</span></div>
+    <div class="flow-arrow" aria-hidden="true">→</div>
+    <div class="flow-box"><span class="mono">2 · correct</span><b>Conformal prediction</b><span>Widen the bands using past errors</span></div>
+    <div class="flow-arrow" aria-hidden="true">→</div>
+    <div class="flow-box"><span class="mono">3 · apply</span><b>Guardrails and chess</b><span>Same tool, two new problems</span></div>
+  </div>
+</div></section>
+
+<section class="block" id="chronos"><div class="wrap">
+  <p class="eyebrow">Paper · SSRN · 2026</p>
+  <h2>Regime-Conditional Miscalibration of Chronos-2 in Indian Equity Forecasting: A Calibration Audit with Conformal Correction</h2>
+  <div class="btn-row"><a class="btn primary" href="https://doi.org/10.2139/ssrn.7300198">Read on SSRN</a><a class="btn" href="https://github.com/7524yash7524/conformal-prediction_project">Code and notebooks</a></div>
+
+  <div class="split" style="margin-top:48px">
+    <div class="prose">
+      <h3>The question</h3>
+      <p>Amazon’s Chronos-2 forecasts a series without being trained on it. Its 10th to 90th percentile band claims 80% coverage. Does it cover 80% of what actually happens on Indian equity indices?</p>
+      <h3 style="margin-top:24px">How I tested it</h3>
+      <ul>
+        <li>Zero-shot Chronos-2, 512-day context, 30-day horizon, a new forecast every 10 days.</li>
+        <li>BSE Sensex (352 windows) and NSE Nifty 50 (403 windows).</li>
+        <li>Coverage and PIT histograms by horizon; a day is “high-vol” if its 20-day volatility is above the median.</li>
+        <li>Split conformal (60/40 chronological split) and adaptive conformal (ACI, γ = 0.01).</li>
+      </ul>
+    </div>
+    <figure class="fig chart-static">
+      <svg viewBox="0 0 640 300" role="img" aria-label="Empirical coverage of Chronos-2 80% intervals by horizon: Sensex 80.7, 73.6, 74.1, 74.4; Nifty 80.6, 75.4, 70.7, 75.4"><line x1="52" x2="520" y1="260.0" y2="260.0" stroke="var(--line)"/><text x="44" y="264.0" text-anchor="end">65%</text><line x1="52" x2="520" y1="212.0" y2="212.0" stroke="var(--line)"/><text x="44" y="216.0" text-anchor="end">70%</text><line x1="52" x2="520" y1="164.0" y2="164.0" stroke="var(--line)"/><text x="44" y="168.0" text-anchor="end">75%</text><line x1="52" x2="520" y1="116.0" y2="116.0" stroke="var(--line)"/><text x="44" y="120.0" text-anchor="end">80%</text><line x1="52" x2="520" y1="68.0" y2="68.0" stroke="var(--line)"/><text x="44" y="72.0" text-anchor="end">85%</text><line x1="52" x2="520" y1="20.0" y2="20.0" stroke="var(--line)"/><text x="44" y="24.0" text-anchor="end">90%</text><text x="52.0" y="278" text-anchor="middle">day 1</text><text x="68.1" y="278" text-anchor="middle">day 2</text><text x="294.1" y="278" text-anchor="middle">day 16</text><text x="520.0" y="278" text-anchor="middle">day 30</text><line x1="52" x2="520" y1="116.0" y2="116.0" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="528" y="120.0" fill="var(--gold)">promised 80%</text><path d="M52.0,109.3 L68.1,177.4 L294.1,172.6 L520.0,169.8" fill="none" stroke="var(--accent)" stroke-width="2.2"/><circle cx="52.0" cy="109.3" r="3.5" fill="var(--accent)"/><circle cx="68.1" cy="177.4" r="3.5" fill="var(--accent)"/><circle cx="294.1" cy="172.6" r="3.5" fill="var(--accent)"/><circle cx="520.0" cy="169.8" r="3.5" fill="var(--accent)"/><text x="528" y="173.8" fill="var(--accent)">Sensex 74.4%</text><path d="M52.0,110.2 L68.1,160.2 L294.1,205.3 L520.0,160.2" fill="none" stroke="var(--miss)" stroke-width="2.2"/><circle cx="52.0" cy="110.2" r="3.5" fill="var(--miss)"/><circle cx="68.1" cy="160.2" r="3.5" fill="var(--miss)"/><circle cx="294.1" cy="205.3" r="3.5" fill="var(--miss)"/><circle cx="520.0" cy="160.2" r="3.5" fill="var(--miss)"/><text x="528" y="164.2" fill="var(--miss)">Nifty 50 75.4%</text><line x1="52" x2="520" y1="260" y2="260" stroke="var(--mute)"/></svg>
+      <figcaption>Coverage of the “80%” band falls after day 1 on both indices. Data: <a href="https://github.com/7524yash7524/conformal-prediction_project">repository README</a>.</figcaption>
+    </figure>
+  </div>
+
+  <h3 style="margin-top:56px">Finding 1: the error flips with the horizon</h3>
+  <p class="mute prose">In calm markets the bands are too wide at day 1 and too narrow by day 30. In volatile markets it is the other way round. I call this the Horizon Reversal Effect.</p>
+  <div class="table-wrap" style="margin-top:16px"><table>
+    <thead><tr><th></th><th class="num">Low-vol coverage</th><th class="num">High-vol coverage</th></tr></thead>
+    <tbody>
+      <tr><td>Sensex, day 1</td><td class="num">83.8% (n=197)</td><td class="num">76.8% (n=155)</td></tr>
+      <tr><td>Sensex, day 30</td><td class="num">70.1%</td><td class="num">80.0%</td></tr>
+      <tr><td>Nifty 50, day 1</td><td class="num">85.7% (n=223)</td><td class="num">74.4% (n=180)</td></tr>
+      <tr><td>Nifty 50, day 30</td><td class="num">71.7%</td><td class="num">80.0%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:8px">Low-vol minus high-vol gap with 95% bootstrap intervals: Sensex +6.9 pts [−1.1, 15.1] at day 1 and −9.9 pts [−18.9, −0.8] at day 30; Nifty +11.2 [3.6, 18.9] and −8.2 [−16.9, 0.1]. Two of the four intervals touch zero.</p>
+
+  <h3 style="margin-top:48px">Finding 2: conformal correction helps, but not fully</h3>
+  <div class="table-wrap" style="margin-top:16px"><table>
+    <thead><tr><th>Sensex, day 16 (141 test windows)</th><th class="num">Coverage</th><th class="num">Average width</th></tr></thead>
+    <tbody>
+      <tr><td>Raw Chronos-2</td><td class="num">75.2%</td><td class="num">5,152</td></tr>
+      <tr><td>Split conformal</td><td class="num">78.0%</td><td class="num">5,387 (+4.6%)</td></tr>
+      <tr><td>Adaptive conformal (ACI)</td><td class="num">78.7%</td><td class="num">5,630</td></tr>
+    </tbody>
+  </table></div>
+  <p class="mute prose" style="margin-top:12px">Both stay below 80% because prices are not exchangeable, so conformal prediction’s guarantee does not hold exactly. The <a href="../lab/#conformal">Conformal Lab</a> shows this effect on synthetic data.</p>
+
+  <h3 style="margin-top:48px">Limitations</h3>
+  <ul class="prose">
+    <li>One model, two indices, one chronological split, small test sets (141 windows for the conformal comparison).</li>
+    <li>Forecast windows overlap (every 10 days, 30 days ahead), so the confidence intervals above are probably too narrow.</li>
+    <li>Regimes use a simple median-volatility rule.</li>
+  </ul>
+
+  <h3 style="margin-top:40px">Open questions</h3>
+  <ul class="prose">
+    <li>Does the horizon reversal appear in other foundation models and other markets?</li>
+    <li>Can a conformal method built for non-exchangeable data close the last 1–2 points?</li>
+    <li>Would a regime-aware calibration step fix both ends of the horizon at once?</li>
+  </ul>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <p class="eyebrow">Applied</p>
+  <h2>The same idea, <em>two new problems</em></h2>
+  <div class="grid g2" style="margin-top:24px">
+    <article class="card">
+      <h3>Coverage-Aware Guardrails</h3>
+      <p>An AI response checker usually blocks or allows using one global threshold. I calibrate a threshold per use case with conformal risk control, each with its own target miss rate, plus a “review” band in between.</p>
+      <dl class="kv"><dt>Result</dt><dd>Over 60 repeated runs the average miss rate tracked its target: 5.05% vs 5%, and 16.05% vs 15%.</dd><dt>Limit</dt><dd>Simulated data; a single run can be far off, and it did not clearly beat a simpler per-bucket baseline.</dd></dl>
+      <div class="links-row"><a href="https://github.com/7524yash7524/coverage-aware-guardrails">Code</a><a href="https://coverage-aware-guardrails-dwuy4twdkxehhtjrvbkvgx.streamlit.app/">Live demo</a></div>
+    </article>
+    <article class="card">
+      <h3>Chess rating forecaster</h3>
+      <p>An ARIMA forecast of my own Chess.com rating, with conformal intervals from walk-forward validation, next to a win-probability model trained on 3,797 of my games.</p>
+      <dl class="kv"><dt>Result</dt><dd>Win classifier ROC-AUC 0.838 on held-out games.</dd><dt>Limit</dt><dd>One player’s games; rating changes are noisy and small samples per opening.</dd></dl>
+      <div class="links-row"><a href="https://github.com/7524yash7524/chess-dashboard-improved">Code</a><a href="https://chess-dashboard-improved-kxcyh9pakbckwjs9u7bpfm.streamlit.app/">Live demo</a></div>
+    </article>
+  </div>
+  <p class="note">Live demos run on free Streamlit hosting and sleep when unused. If you see a wake-up screen, click it and give it about 30 seconds.</p>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <p class="eyebrow">Talk</p>
+  <h2>“The Confidence Trap”</h2>
+  <p class="lede">Department of Mathematics colloquium, NIT Warangal, October 2026. A talk on the Chronos-2 calibration audit: why a confident forecast is not the same as a trustworthy one.</p>
+</div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div>
+    <p class="quote">“The true logic for this world is the calculus of probabilities.”</p>
+    <p class="note">James Clerk Maxwell, letter to Lewis Campbell, 1850</p>
+  </div>
+  <nav aria-label="Elsewhere">
+    <a href="https://github.com/7524yash7524">GitHub</a><a href="https://www.linkedin.com/in/yash-chitransh-4b108b2aa">LinkedIn</a><a href="https://medium.com/@ysrivastava470">Medium</a><a href="https://doi.org/10.2139/ssrn.7300198">SSRN</a><a href="https://www.chess.com/member/888yashu888">Chess.com</a>
+  </nav>
+  <p class="meta">© <span id="yr">2026</span> Yash Chitransh · hand-written HTML, no frameworks · <span id="clock"></span> IST in Warangal</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
